@@ -4,7 +4,7 @@ import emailjs from "@emailjs/browser";
 import toast from "react-hot-toast";
 
 import { styles } from "../styles";
-import { contactInfo } from "../constants";
+import { contactInfo, socialLinks } from "../constants";
 import { useIsDesktop } from "../hooks/useIsDesktop";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
@@ -90,22 +90,17 @@ const Contact = () => {
           <a href={`mailto:${contactInfo.email}`} className='hover:text-[#FF6A13]'>
             {contactInfo.email}
           </a>
-          <a
-            href={contactInfo.github}
-            target='_blank'
-            rel='noreferrer'
-            className='hover:text-[#FF6A13]'
-          >
-            github.com/Osama-matter
-          </a>
-          <a
-            href={contactInfo.linkedin}
-            target='_blank'
-            rel='noreferrer'
-            className='hover:text-[#FF6A13]'
-          >
-            LinkedIn
-          </a>
+          {socialLinks.map((social) => (
+            <a
+              key={social.name}
+              href={social.url}
+              target='_blank'
+              rel='noreferrer'
+              className='hover:text-[#FF6A13]'
+            >
+              {social.contactLabel}
+            </a>
+          ))}
           <span>{contactInfo.location}</span>
         </div>
 

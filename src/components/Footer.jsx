@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 import Logo from "./Logo";
 import { styles } from "../styles";
-import { contactInfo } from "../constants";
+import { contactInfo, socialLinks } from "../constants";
 
 const Footer = () => {
   return (
@@ -22,26 +22,21 @@ const Footer = () => {
           </span>
         </Link>
 
-        <div className='flex items-center gap-5 text-[13px] text-secondary'>
+        <div className='flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-secondary'>
           <a href={`mailto:${contactInfo.email}`} className='hover:text-[#F5F5F5]'>
             Email
           </a>
-          <a
-            href={contactInfo.github}
-            target='_blank'
-            rel='noreferrer'
-            className='hover:text-[#F5F5F5]'
-          >
-            GitHub
-          </a>
-          <a
-            href={contactInfo.linkedin}
-            target='_blank'
-            rel='noreferrer'
-            className='hover:text-[#F5F5F5]'
-          >
-            LinkedIn
-          </a>
+          {socialLinks.map((social) => (
+            <a
+              key={social.name}
+              href={social.url}
+              target='_blank'
+              rel='noreferrer'
+              className='hover:text-[#F5F5F5]'
+            >
+              {social.name}
+            </a>
+          ))}
           <span className='text-[#525252]'>
             &copy; {new Date().getFullYear()}
           </span>

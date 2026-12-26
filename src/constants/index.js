@@ -46,8 +46,17 @@ const contactInfo = {
   email: "osamamattar390@gmail.com",
   github: "https://github.com/Osama-matter",
   linkedin: "https://www.linkedin.com/in/osama-mattar-86511b341",
+  tiktok: "https://www.tiktok.com/@eng_osama_mattar",
+  facebook: "https://www.facebook.com/osama.mater.73",
   location: "Cairo, Egypt",
 };
+
+const socialLinks = [
+  { name: "GitHub", contactLabel: "github.com/Osama-matter", url: contactInfo.github },
+  { name: "LinkedIn", contactLabel: "LinkedIn", url: contactInfo.linkedin },
+  { name: "TikTok", contactLabel: "TikTok", url: contactInfo.tiktok },
+  { name: "Facebook", contactLabel: "Facebook", url: contactInfo.facebook },
+];
 
 const educationAndCredentials = [
   "Bachelor of Computer Science, Shorouk Academy (2024 to 2028 expected), GPA 3.29/4.0",
@@ -302,6 +311,7 @@ const projects = [
 
 export {
   contactInfo,
+  socialLinks,
   educationAndCredentials,
   services,
   technologies,

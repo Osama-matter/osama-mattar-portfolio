@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
 import { About, Contact, Experience, Footer, Hero, Navbar, Tech, Works, StarsCanvas } from "./components";
+import { updatePageSeo } from "./utils/seo";
 
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 
@@ -26,20 +27,9 @@ const ScrollManager = () => {
   return null;
 };
 
-const DEFAULT_TITLE = "Osama Mattar | Backend Developer";
-const DEFAULT_DESCRIPTION =
-  "Osama Mattar — Backend Developer building secure systems with ASP.NET Core, SQL Server, and PostgreSQL.";
-
-const setMetaTag = (name, content) => {
-  const el = document.querySelector(`meta[name="${name}"]`);
-  if (el) el.setAttribute("content", content);
-};
-
 const HomePage = () => {
   useEffect(() => {
-    document.title = DEFAULT_TITLE;
-    setMetaTag("description", DEFAULT_DESCRIPTION);
-    setMetaTag("robots", "index, follow");
+    updatePageSeo();
   }, []);
 
   return (

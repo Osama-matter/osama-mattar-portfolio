@@ -7,6 +7,7 @@ import Footer from "../components/Footer";
 import Logo from "../components/Logo";
 import { styles } from "../styles";
 import { fadeIn, textVariant } from "../utils/motion";
+import { updatePageSeo } from "../utils/seo";
 import {
   getProjectBySlug,
   hasProjectImage,
@@ -28,23 +29,22 @@ const ProjectDetail = () => {
     setHiddenImages({});
     setLightboxSrc(null);
 
-    const descEl = document.querySelector('meta[name="description"]');
-    const robotsEl = document.querySelector('meta[name="robots"]');
     if (project) {
-      document.title = `${project.title} | Osama Mattar`;
-      if (descEl) descEl.setAttribute("content", project.summary);
-      if (robotsEl) robotsEl.setAttribute("content", "index, follow");
+      updatePageSeo({
+        title: `${project.title} | Osama Mattar`,
+        description: project.summary,
+        canonicalPath: `/projects/${project.slug}`,
+        robots: "index, follow",
+      });
     } else {
-      document.title = "Project Not Found | Osama Mattar";
-      if (descEl) {
-        descEl.setAttribute(
-          "content",
-          "The requested project page could not be found."
-        );
-      }
-      if (robotsEl) robotsEl.setAttribute("content", "noindex, nofollow");
+      updatePageSeo({
+        title: "Project Not Found | Osama Mattar",
+        description: "The requested project page could not be found.",
+        canonicalPath: pathname,
+        robots: "noindex, nofollow",
+      });
     }
-  }, [slug, project]);
+  }, [slug, project, pathname]);
 
   useEffect(() => {
     if (!lightboxSrc) return;

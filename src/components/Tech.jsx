@@ -1,29 +1,23 @@
-import React, { useEffect, useState } from "react";
+import React, { lazy, Suspense } from "react";
 
-import { BallCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { technologies } from "../constants";
+import { useIsDesktop } from "../hooks/useIsDesktop";
+
+const BallCanvas = lazy(() => import("./canvas/Ball"));
 
 const Tech = () => {
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== "undefined"
-      ? window.matchMedia("(max-width: 767px)").matches
-      : false
-  );
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 767px)");
-    setIsMobile(mediaQuery.matches);
-    const handleChange = (e) => setIsMobile(e.matches);
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
+  const isDesktop = useIsDesktop();
 
   return (
     <div className='flex flex-row flex-wrap justify-center gap-10'>
       {technologies.map((technology) => (
         <div className='w-28 h-28' key={technology.name}>
-          {isMobile ? (
+          {isDesktop ? (
+            <Suspense fallback={null}>
+              <BallCanvas icon={technology.icon} />
+            </Suspense>
+          ) : (
             <div
               title={technology.name}
               className='w-full h-full rounded-full bg-[#F5F5F5] border-2 border-[#FF6A13] flex items-center justify-center p-5 shadow-card'
@@ -31,11 +25,11 @@ const Tech = () => {
               <img
                 src={technology.icon}
                 alt={technology.name}
+                loading='lazy'
+                decoding='async'
                 className='w-full h-full object-contain'
               />
             </div>
-          ) : (
-            <BallCanvas icon={technology.icon} />
           )}
         </div>
       ))}

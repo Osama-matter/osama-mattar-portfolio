@@ -1,10 +1,15 @@
+import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { ComputersCanvas } from "./canvas";
+import { useIsDesktop } from "../hooks/useIsDesktop";
 import Logo from "./Logo";
 
+const ComputersCanvas = lazy(() => import("./canvas/Computers"));
+
 const Hero = () => {
+  const isDesktop = useIsDesktop();
+
   return (
     <section className='relative w-full md:h-screen min-h-screen mx-auto flex flex-col md:block pt-28 pb-10 md:pt-0 md:pb-0 overflow-x-hidden'>
       <div
@@ -51,8 +56,20 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className='relative w-full h-[300px] xs:h-[340px] sm:h-[380px] md:h-full md:absolute md:inset-0 mt-6 md:mt-0'>
-        <ComputersCanvas />
+      <div className='relative w-full max-w-[560px] mx-auto px-4 md:max-w-none md:px-0 aspect-[16/10] md:aspect-auto md:h-full md:absolute md:inset-0 mt-6 md:mt-0'>
+        {isDesktop ? (
+          <Suspense fallback={null}>
+            <ComputersCanvas />
+          </Suspense>
+        ) : (
+          <img
+            src='/hero-pc-mobile.jpg'
+            alt='ASP.NET Core development workstation showing Hadarny.Platform C# code and passing test suite'
+            className='w-full h-full object-contain rounded-xl pointer-events-none select-none'
+            decoding='async'
+            fetchPriority='high'
+          />
+        )}
       </div>
 
       <div className='relative md:absolute md:bottom-10 mt-4 md:mt-0 z-10 w-full flex justify-center items-center'>

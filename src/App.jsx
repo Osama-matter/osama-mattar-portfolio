@@ -2,10 +2,12 @@ import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
-import { About, Contact, Experience, Footer, Hero, Navbar, Tech, Works, StarsCanvas } from "./components";
+import { About, Contact, Experience, Footer, Hero, Navbar, Tech, Works } from "./components";
+import { useIsDesktop } from "./hooks/useIsDesktop";
 import { updatePageSeo } from "./utils/seo";
 
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
+const StarsCanvas = lazy(() => import("./components/canvas/Stars"));
 
 const ScrollManager = () => {
   const { pathname, hash } = useLocation();
@@ -28,6 +30,8 @@ const ScrollManager = () => {
 };
 
 const HomePage = () => {
+  const isDesktop = useIsDesktop();
+
   useEffect(() => {
     updatePageSeo();
   }, []);
@@ -44,7 +48,11 @@ const HomePage = () => {
       <Works />
       <div className='relative z-0'>
         <Contact />
-        <StarsCanvas />
+        {isDesktop && (
+          <Suspense fallback={null}>
+            <StarsCanvas />
+          </Suspense>
+        )}
       </div>
       <Footer />
     </div>

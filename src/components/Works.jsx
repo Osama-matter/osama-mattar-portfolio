@@ -1,0 +1,171 @@
+import React from "react";
+import { Link, useNavigate } from "react-router-dom";
+import Tilt from "react-tilt";
+import { motion } from "framer-motion";
+
+import { styles } from "../styles";
+import { github } from "../assets";
+import { SectionWrapper } from "../hoc";
+import { projects } from "../constants";
+import { fadeIn, textVariant } from "../utils/motion";
+
+const ProjectCard = ({
+  index,
+  slug,
+  name,
+  description,
+  tags,
+  image,
+  source_code_link,
+  live_link,
+}) => {
+  const navigate = useNavigate();
+
+  const openProjectPage = () => {
+    if (slug) navigate(`/projects/${slug}`);
+  };
+
+  return (
+    <motion.div
+      variants={fadeIn("up", "spring", index * 0.15, 0.6)}
+      className='h-full'
+    >
+      <Tilt
+        options={{
+          max: 45,
+          scale: 1,
+          speed: 450,
+        }}
+        className='bg-tertiary border border-[#2A2A2A] hover:border-[#FF6A13] transition-colors p-5 rounded-2xl w-full h-full flex flex-col justify-between cursor-pointer'
+      >
+        <div
+          role='link'
+          tabIndex={0}
+          onClick={openProjectPage}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openProjectPage();
+            }
+          }}
+          className='flex flex-col justify-between h-full'
+        >
+          <div>
+            <div className='relative w-full aspect-video bg-[#0A0A0A] rounded-2xl overflow-hidden'>
+              <img
+                src={image}
+                alt={name}
+                className='w-full h-full object-contain rounded-2xl'
+              />
+
+              <div className='absolute inset-0 flex justify-end gap-2 m-3 card-img_hover'>
+                {live_link && (
+                  <div
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      window.open(live_link, "_blank");
+                    }}
+                    title='Live Demo'
+                    className='black-gradient border border-[#2A2A2A] w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:border-[#FF6A13]'
+                  >
+                    <svg
+                      xmlns='http://www.w3.org/2000/svg'
+                      viewBox='0 0 24 24'
+                      fill='none'
+                      stroke='currentColor'
+                      strokeWidth='2'
+                      strokeLinecap='round'
+                      strokeLinejoin='round'
+                      className='w-1/2 h-1/2 text-[#F5F5F5]'
+                    >
+                      <path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' />
+                      <polyline points='15 3 21 3 21 9' />
+                      <line x1='10' y1='14' x2='21' y2='3' />
+                    </svg>
+                  </div>
+                )}
+                {source_code_link && (
+                  <div
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      window.open(source_code_link, "_blank");
+                    }}
+                    title='Source Code'
+                    className='black-gradient border border-[#2A2A2A] w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:border-[#FF6A13]'
+                  >
+                    <img
+                      src={github}
+                      alt='source code'
+                      className='w-1/2 h-1/2 object-contain'
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className='mt-5'>
+              <h3 className='text-[#F5F5F5] font-bold text-[24px]'>
+                {slug ? (
+                  <Link
+                    to={`/projects/${slug}`}
+                    onClick={(e) => e.stopPropagation()}
+                    className='hover:text-[#FF6A13] transition-colors'
+                  >
+                    {name}
+                  </Link>
+                ) : (
+                  name
+                )}
+              </h3>
+              <p className='mt-2 text-secondary text-[14px]'>{description}</p>
+            </div>
+          </div>
+
+          {tags?.length > 0 && (
+            <div className='mt-4 pt-2 flex flex-wrap gap-2'>
+              {tags.slice(0, 4).map((tag) => (
+                <p
+                  key={`${name}-${tag.name}`}
+                  className={`text-[14px] ${tag.color}`}
+                >
+                  #{tag.name}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+      </Tilt>
+    </motion.div>
+  );
+};
+
+const Works = () => {
+  return (
+    <>
+      <motion.div variants={textVariant()}>
+        <p className={`${styles.sectionSubText}`}>My work</p>
+        <h2 className={`${styles.sectionHeadText}`}>Projects.</h2>
+      </motion.div>
+
+      <div className='w-full flex'>
+        <motion.p
+          variants={fadeIn("", "", 0.1, 1)}
+          className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
+        >
+          Featured backend and full-stack projects built with ASP.NET Core,
+          PostgreSQL, SQL Server, Clean Architecture, and CQRS — from an
+          attendance SaaS and clinic management system to an e-commerce store,
+          learning platform, inventory microservice, and dive center platform.
+        </motion.p>
+      </div>
+
+      <div className='mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-7'>
+        {projects.map((project, index) => (
+          <ProjectCard key={`project-${index}`} index={index} {...project} />
+        ))}
+      </div>
+    </>
+  );
+};
+
+export default SectionWrapper(Works, "projects");

@@ -1,6 +1,10 @@
 import backend from "./backend.png";
 import mobile from "./mobile.png";
 import web from "./web.png";
+import serviceAspnet from "./services/aspnet.svg";
+import serviceArch from "./services/architecture.svg";
+import serviceDatabase from "./services/database.svg";
+import serviceMultitenant from "./services/multitenant.svg";
 import github from "./github.png";
 import menu from "./menu.svg";
 import close from "./close.svg";
@@ -33,6 +37,10 @@ export {
   backend,
   mobile,
   web,
+  serviceAspnet,
+  serviceArch,
+  serviceDatabase,
+  serviceMultitenant,
   github,
   menu,
   close,

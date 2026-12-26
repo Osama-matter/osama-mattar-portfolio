@@ -116,7 +116,7 @@ const Contact = () => {
               name='name'
               value={form.name}
               onChange={handleChange}
-              placeholder="What's your good name?"
+              placeholder="Your name"
               className='bg-[#0A0A0A] border border-[#2A2A2A] py-4 px-6 placeholder:text-secondary text-[#F5F5F5] rounded-lg outline-none focus:border-[#FF6A13] font-medium'
             />
           </label>
@@ -127,7 +127,7 @@ const Contact = () => {
               name='email'
               value={form.email}
               onChange={handleChange}
-              placeholder="What's your email address?"
+              placeholder="Your email"
               className='bg-[#0A0A0A] border border-[#2A2A2A] py-4 px-6 placeholder:text-secondary text-[#F5F5F5] rounded-lg outline-none focus:border-[#FF6A13] font-medium'
             />
           </label>
@@ -138,7 +138,7 @@ const Contact = () => {
               name='message'
               value={form.message}
               onChange={handleChange}
-              placeholder='What you want to say?'
+              placeholder='Tell me about your project or role...'
               className='bg-[#0A0A0A] border border-[#2A2A2A] py-4 px-6 placeholder:text-secondary text-[#F5F5F5] rounded-lg outline-none focus:border-[#FF6A13] font-medium'
             />
           </label>

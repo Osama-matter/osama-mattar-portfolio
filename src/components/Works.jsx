@@ -18,6 +18,7 @@ const ProjectCard = ({
   image,
   source_code_link,
   live_link,
+  status_badge,
 }) => {
   const navigate = useNavigate();
 
@@ -123,8 +124,8 @@ const ProjectCard = ({
             </div>
           </div>
 
-          {tags?.length > 0 && (
-            <div className='mt-4 pt-2 flex flex-wrap gap-2'>
+          {(tags?.length > 0 || status_badge) && (
+            <div className='mt-4 pt-2 flex flex-wrap items-center gap-2'>
               {tags.slice(0, 4).map((tag) => (
                 <p
                   key={`${name}-${tag.name}`}
@@ -133,6 +134,11 @@ const ProjectCard = ({
                   #{tag.name}
                 </p>
               ))}
+              {status_badge && (
+                <span className='text-[12px] text-secondary bg-[#0A0A0A] border border-[#2A2A2A] rounded-full px-2.5 py-0.5'>
+                  {status_badge}
+                </span>
+              )}
             </div>
           )}
         </div>

@@ -1,7 +1,8 @@
 import {
-  mobile,
-  backend,
-  web,
+  serviceAspnet,
+  serviceArch,
+  serviceDatabase,
+  serviceMultitenant,
   git,
   reactjs,
   dotnetcore,
@@ -61,25 +62,24 @@ const socialLinks = [
 const educationAndCredentials = [
   "Bachelor of Computer Science, Shorouk Academy (2024 to 2028 expected), GPA 3.29/4.0",
   "MEAN Stack Web Development, NTI with ITIDA, 2026, 120 hours, score 90%",
-  "Languages: Arabic (native), English (intermediate)",
 ];
 
 const services = [
   {
     title: "ASP.NET Core 8 Backend",
-    icon: backend,
+    icon: serviceAspnet,
   },
   {
     title: "Clean Architecture & CQRS",
-    icon: web,
+    icon: serviceArch,
   },
   {
     title: "SQL Server & EF Core",
-    icon: microsoftsqlserver,
+    icon: serviceDatabase,
   },
   {
     title: "Multi-Tenant SaaS & APIs",
-    icon: mobile,
+    icon: serviceMultitenant,
   },
 ];
 
@@ -169,6 +169,7 @@ const experiences = [
     date: "2025",
     points: [
       "Built a clinic booking system for a practicing doctor, which grew into Clinic Flow.",
+      "Expanded the system with Clean Architecture, CQRS, JWT access control, and Hangfire background jobs.",
     ],
   },
 ];
@@ -198,6 +199,8 @@ const projects = [
       },
     ],
     image: hadarnyOnlineImg,
+    live_link: "https://drive.google.com/file/d/1ww8fIEKZtIkNg32dWetgZEBHj_gHDbLu/view?usp=sharing",
+    status_badge: "Private Repo · Pilot",
   },
   {
     slug: "mattar-clinic",

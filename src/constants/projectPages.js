@@ -84,7 +84,7 @@ export const projectPages = [
   },
   {
     slug: "lms",
-    title: "Learning Management System",
+    title: "Mattar.dev",
     summary: "A course platform with quizzes, paid enrollment and certificates.",
     problem: "Courses, testing, payment and certificates need to work together.",
     story:

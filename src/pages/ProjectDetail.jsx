@@ -31,14 +31,14 @@ const ProjectDetail = () => {
 
     if (project) {
       updatePageSeo({
-        title: `${project.title} | Osama Mattar`,
-        description: project.summary,
+        title: `${project.title} | Osama Mattar (أسامة مطر)`,
+        description: `${project.summary} — Built by Osama Mattar (أسامة مطر).`,
         canonicalPath: `/projects/${project.slug}`,
         robots: "index, follow",
       });
     } else {
       updatePageSeo({
-        title: "Project Not Found | Osama Mattar",
+        title: "Project Not Found | Osama Mattar (أسامة مطر)",
         description: "The requested project page could not be found.",
         canonicalPath: pathname,
         robots: "noindex, nofollow",

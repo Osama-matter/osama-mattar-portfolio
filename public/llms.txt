@@ -1,0 +1,37 @@
+# Osama Mattar (أسامة مطر) — Backend .NET Developer
+
+> Portfolio of Osama Mattar (أسامة مطر), a Backend .NET Developer and Computer Science student at Shorouk Academy (2024 to 2028 expected) based in Cairo, Egypt, building secure systems with ASP.NET Core, SQL Server, and PostgreSQL.
+
+## Profile & Experience
+
+- **Portfolio:** https://osamamattar-portfolio.vercel.app/
+- **Sitemap:** https://osamamattar-portfolio.vercel.app/sitemap.xml
+- **Resume (PDF):** https://osamamattar-portfolio.vercel.app/Osama_Mattar_Resume%202026.pdf
+- **Education:** Bachelor of Computer Science, Shorouk Academy (2024 to 2028 expected), GPA 3.29/4.0; MEAN Stack Web Development, NTI with ITIDA (2026, 120 hours, score 90%)
+- **DevOra (Nov 2026 - Present):** Backend Developer Intern and technical lead for the intern team building an LMS platform (quiz DTOs, validators, presence tracking).
+- **Evidex (2025 - 2026):** Freelance Backend Developer building webhook-based order import, bulk complaint uploads, and Excel compensation reports for a multi-tenant restaurant dispute platform.
+- **Clinic Flow (2025):** Freelance Backend Developer building a clinic booking system expanded with Clean Architecture, CQRS, JWT access control, and Hangfire background jobs.
+
+## Core Technologies
+
+- **Backend:** C#, ASP.NET Core (.NET 8, .NET 10), Entity Framework Core, MediatR & CQRS, Clean Architecture, JWT & ASP.NET Identity, Hangfire, Swagger, xUnit
+- **Databases:** SQL Server, PostgreSQL
+- **Frontend & Tooling:** Angular, React, Git, Docker Compose, Caddy, GitHub Actions
+
+## Projects
+
+- [Hadarny Online](https://osamamattar-portfolio.vercel.app/projects/hadarny): Multi-tenant attendance SaaS for Egyptian tutors with QR check-in, WhatsApp parent links, PostgreSQL row-level security, Hangfire, and 1,400+ automated tests. [Demo Video](https://drive.google.com/file/d/1ww8fIEKZtIkNg32dWetgZEBHj_gHDbLu/view?usp=sharing)
+- [Mattar Clinic](https://osamamattar-portfolio.vercel.app/projects/mattar-clinic): Web-based clinic management system for organizing appointments and daily clinic work for a single clinic. [Live App](https://mattarclinic.vercel.app/)
+- [MegaMatter E-Commerce](https://osamamattar-portfolio.vercel.app/projects/megamatter): Live online store with catalog, cart, checkout across 11 tables, PayPal API v2, Repository/Unit of Work, and role-based Identity. [Live App](https://megamatter.runasp.net) · [Source](https://github.com/Osama-matter/E-Commers-MVC)
+- [Mattar.dev](https://osamamattar-portfolio.vercel.app/projects/lms): Learning Management System built on Clean Architecture with timed auto-graded quizzes, Fawaterak payments, and PDF certificates. [Live App](https://mattar-dev.vercel.app) · [Source](https://github.com/Osama-matter/Educational_Platform)
+- [Industrix Inventory Service](https://osamamattar-portfolio.vercel.app/projects/industrix): Inventory microservice with 30 REST endpoints across a five-layer Clean Architecture solution. [Source](https://github.com/Osama-matter/Industrix)
+- [AquaCheck](https://osamamattar-portfolio.vercel.app/projects/aquacheck): Digital check-in and records platform for a dive center built with .NET 8, ASP.NET MVC, EF Core, e-signatures, and PDF generation. [Live App](https://aquacheckdigitalplatform.runasp.net/) · [Source](https://github.com/Osama-matter/AquaCheck-Digital-Platform)
+
+## Contact
+
+- **Email:** mailto:osamamattar390@gmail.com
+- **Contact Form:** https://osamamattar-portfolio.vercel.app/#contact
+- **GitHub:** https://github.com/Osama-matter
+- **LinkedIn:** https://www.linkedin.com/in/osama-mattar-86511b341
+- **TikTok:** https://www.tiktok.com/@eng_osama_mattar
+- **Facebook:** https://www.facebook.com/osama.mater.73

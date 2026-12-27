@@ -64,6 +64,29 @@ const educationAndCredentials = [
   "MEAN Stack Web Development, NTI with ITIDA, 2026, 120 hours, score 90%",
 ];
 
+const aboutFaq = [
+  {
+    question: "Who is Osama Mattar (أسامة مطر)?",
+    answer:
+      "Osama Mattar (أسامة مطر) is a Backend .NET Developer based in Cairo, Egypt, and a Computer Science student at Shorouk Academy (2024 to 2028 expected, GPA 3.29/4.0). He leads the backend intern team at DevOra and previously built freelance backend systems for Evidex and Clinic Flow.",
+  },
+  {
+    question: "What does he build?",
+    answer:
+      "He builds multi-tenant SaaS platforms, REST APIs, and full-stack web applications, including Hadarny Online (attendance SaaS for tutors), Mattar Clinic, MegaMatter E-Commerce, Mattar.dev (LMS), Industrix Inventory Service, and AquaCheck.",
+  },
+  {
+    question: "What are his main technologies?",
+    answer:
+      "His primary stack is C#, ASP.NET Core (.NET 8 and .NET 10), Entity Framework Core, SQL Server, PostgreSQL, Clean Architecture, MediatR & CQRS, JWT & ASP.NET Identity, Hangfire, Swagger, xUnit, Git, Angular, and React.",
+  },
+  {
+    question: "How can you contact him?",
+    answer:
+      "You can reach Osama Mattar by email at osamamattar390@gmail.com, through the Contact section on this site, or via GitHub (github.com/Osama-matter) and LinkedIn.",
+  },
+];
+
 const services = [
   {
     title: "ASP.NET Core 8 Backend",
@@ -316,6 +339,7 @@ export {
   contactInfo,
   socialLinks,
   educationAndCredentials,
+  aboutFaq,
   services,
   technologies,
   experiences,

@@ -59,46 +59,52 @@ const HomePage = () => {
   );
 };
 
+export const AppContent = ({ ProjectDetailComponent = ProjectDetail }) => (
+  <>
+    <ScrollManager />
+    <Toaster
+      position='bottom-right'
+      toastOptions={{
+        duration: 4500,
+        style: {
+          background: "#151515",
+          color: "#F5F5F5",
+          border: "1px solid #2A2A2A",
+        },
+        success: {
+          iconTheme: {
+            primary: "#FF6A13",
+            secondary: "#0A0A0A",
+          },
+        },
+        error: {
+          iconTheme: {
+            primary: "#EF4444",
+            secondary: "#F5F5F5",
+          },
+        },
+      }}
+    />
+    <Suspense
+      fallback={
+        <div className='min-h-screen bg-primary flex items-center justify-center text-secondary text-[15px]'>
+          Loading...
+        </div>
+      }
+    >
+      <Routes>
+        <Route path='/' element={<HomePage />} />
+        <Route path='/projects/:slug' element={<ProjectDetailComponent />} />
+        <Route path='*' element={<ProjectDetailComponent />} />
+      </Routes>
+    </Suspense>
+  </>
+);
+
 const App = () => {
   return (
     <BrowserRouter>
-      <ScrollManager />
-      <Toaster
-        position='bottom-right'
-        toastOptions={{
-          duration: 4500,
-          style: {
-            background: "#151515",
-            color: "#F5F5F5",
-            border: "1px solid #2A2A2A",
-          },
-          success: {
-            iconTheme: {
-              primary: "#FF6A13",
-              secondary: "#0A0A0A",
-            },
-          },
-          error: {
-            iconTheme: {
-              primary: "#EF4444",
-              secondary: "#F5F5F5",
-            },
-          },
-        }}
-      />
-      <Suspense
-        fallback={
-          <div className='min-h-screen bg-primary flex items-center justify-center text-secondary text-[15px]'>
-            Loading...
-          </div>
-        }
-      >
-        <Routes>
-          <Route path='/' element={<HomePage />} />
-          <Route path='/projects/:slug' element={<ProjectDetail />} />
-          <Route path='*' element={<ProjectDetail />} />
-        </Routes>
-      </Suspense>
+      <AppContent />
     </BrowserRouter>
   );
 };

@@ -6,11 +6,7 @@ const DESKTOP_MEDIA_QUERY = "(min-width: 768px)";
  * Tracks whether the viewport matches desktop width (>= 768px).
  */
 export const useIsDesktop = () => {
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== "undefined"
-      ? window.matchMedia(DESKTOP_MEDIA_QUERY).matches
-      : true
-  );
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);

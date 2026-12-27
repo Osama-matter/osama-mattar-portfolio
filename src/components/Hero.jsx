@@ -22,7 +22,7 @@ const Hero = () => {
 
         <div className='min-w-0 flex-1'>
           <h1 className={`${styles.heroHeadText} text-[#F5F5F5]`}>
-            Hi, I'm <span className='text-[#FF6A13]'>Osama</span>
+            Hi, I'm <span className='text-[#FF6A13]'>Osama Mattar</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2 text-[#F5F5F5]`}>
             I build secure backend systems <br className='sm:block hidden' />
@@ -67,7 +67,7 @@ const Hero = () => {
             alt='ASP.NET Core development workstation showing Hadarny.Platform C# code and passing test suite'
             className='w-full h-full object-contain rounded-xl pointer-events-none select-none'
             decoding='async'
-            fetchPriority='high'
+            fetchpriority='high'
           />
         )}
       </div>

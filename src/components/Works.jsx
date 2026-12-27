@@ -7,7 +7,21 @@ import { styles } from "../styles";
 import { github } from "../assets";
 import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
+import { useIsDesktop } from "../hooks/useIsDesktop";
 import { fadeIn, textVariant } from "../utils/motion";
+
+const cardVariants = (delay) => ({
+  hidden: { y: 36, opacity: 0 },
+  show: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      type: "spring",
+      duration: 0.6,
+      delay,
+    },
+  },
+});
 
 const ProjectCard = ({
   index,
@@ -19,6 +33,7 @@ const ProjectCard = ({
   source_code_link,
   live_link,
   status_badge,
+  isDesktop,
 }) => {
   const navigate = useNavigate();
 
@@ -26,17 +41,21 @@ const ProjectCard = ({
     if (slug) navigate(`/projects/${slug}`);
   };
 
+  const CardShell = isDesktop ? Tilt : "div";
+  const cardShellProps = isDesktop
+    ? { options: { max: 45, scale: 1, speed: 450 } }
+    : {};
+
   return (
     <motion.div
-      variants={fadeIn("up", "spring", index * 0.15, 0.6)}
+      variants={cardVariants(isDesktop ? (index % 3) * 0.12 : 0.05)}
+      initial='hidden'
+      whileInView='show'
+      viewport={{ once: true, amount: 0.08 }}
       className='h-full'
     >
-      <Tilt
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
+      <CardShell
+        {...cardShellProps}
         className='bg-tertiary border border-[#2A2A2A] hover:border-[#FF6A13] transition-colors p-5 rounded-2xl w-full h-full flex flex-col justify-between cursor-pointer'
       >
         <div
@@ -61,15 +80,16 @@ const ProjectCard = ({
                 className='w-full h-full object-contain rounded-2xl'
               />
 
-              <div className='absolute inset-0 flex justify-end gap-2 m-3 card-img_hover'>
+              <div className='absolute inset-0 flex justify-end items-start gap-2 p-3 pointer-events-none'>
                 {live_link && (
-                  <div
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      window.open(live_link, "_blank");
-                    }}
+                  <a
+                    href={live_link}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    onClick={(e) => e.stopPropagation()}
                     title='Live Demo'
-                    className='black-gradient border border-[#2A2A2A] w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:border-[#FF6A13]'
+                    aria-label={`${name} Live Demo`}
+                    className='pointer-events-auto relative z-20 black-gradient border border-[#2A2A2A] w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:border-[#FF6A13] transition-colors'
                   >
                     <svg
                       xmlns='http://www.w3.org/2000/svg'
@@ -85,23 +105,24 @@ const ProjectCard = ({
                       <polyline points='15 3 21 3 21 9' />
                       <line x1='10' y1='14' x2='21' y2='3' />
                     </svg>
-                  </div>
+                  </a>
                 )}
                 {source_code_link && (
-                  <div
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      window.open(source_code_link, "_blank");
-                    }}
+                  <a
+                    href={source_code_link}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    onClick={(e) => e.stopPropagation()}
                     title='Source Code'
-                    className='black-gradient border border-[#2A2A2A] w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:border-[#FF6A13]'
+                    aria-label={`${name} Source Code`}
+                    className='pointer-events-auto relative z-20 black-gradient border border-[#2A2A2A] w-10 h-10 rounded-full flex justify-center items-center cursor-pointer hover:border-[#FF6A13] transition-colors'
                   >
                     <img
                       src={github}
                       alt='source code'
                       className='w-1/2 h-1/2 object-contain'
                     />
-                  </div>
+                  </a>
                 )}
               </div>
             </div>
@@ -142,22 +163,32 @@ const ProjectCard = ({
             </div>
           )}
         </div>
-      </Tilt>
+      </CardShell>
     </motion.div>
   );
 };
 
 const Works = () => {
+  const isDesktop = useIsDesktop();
+
   return (
     <>
-      <motion.div variants={textVariant()}>
+      <motion.div
+        variants={textVariant()}
+        initial='hidden'
+        whileInView='show'
+        viewport={{ once: true, amount: 0.2 }}
+      >
         <p className={`${styles.sectionSubText}`}>My work</p>
         <h2 className={`${styles.sectionHeadText}`}>Projects.</h2>
       </motion.div>
 
       <div className='w-full flex'>
         <motion.p
-          variants={fadeIn("", "", 0.1, 1)}
+          variants={fadeIn("", "", 0.1, 0.8)}
+          initial='hidden'
+          whileInView='show'
+          viewport={{ once: true, amount: 0.2 }}
           className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
         >
           Featured backend and full-stack projects built with ASP.NET Core,
@@ -169,7 +200,12 @@ const Works = () => {
 
       <div className='mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-7'>
         {projects.map((project, index) => (
-          <ProjectCard key={`project-${index}`} index={index} {...project} />
+          <ProjectCard
+            key={`project-${project.slug || index}`}
+            index={index}
+            isDesktop={isDesktop}
+            {...project}
+          />
         ))}
       </div>
     </>

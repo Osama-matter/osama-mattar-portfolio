@@ -25,8 +25,9 @@ const Hero = () => {
             Hi, I'm <span className='text-[#FF6A13]'>Osama Mattar</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2 text-[#F5F5F5]`}>
-            I build secure backend systems <br className='sm:block hidden' />
-            with ASP.NET Core and SQL Server
+            Backend .NET developer. I build secure APIs{" "}
+            <br className='sm:block hidden' />
+            and SaaS products, and teach what I learn.
           </p>
 
           <div className='mt-6 flex flex-wrap gap-3 sm:gap-4 pointer-events-auto'>

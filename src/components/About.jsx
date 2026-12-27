@@ -53,11 +53,18 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-        I'm Osama Mattar (أسامة مطر), a Computer Science student at Shorouk
-        Academy (2024 to 2028 expected) and a backend developer working with
-        C#, ASP.NET Core and SQL Server. I have built multi-tenant SaaS, REST
-        APIs and payment integrations, and I currently lead an intern team
-        building a learning platform.
+        I'm Osama Mattar (أسامة مطر), a backend .NET developer and Computer
+        Science student in Cairo. I turn real problems into working systems:
+        attendance for tutoring centers, clinic management, online payments and
+        learning platforms.
+      </motion.p>
+
+      <motion.p
+        variants={fadeIn("", "", 0.12, 1)}
+        className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
+      >
+        I currently lead a backend intern team at DevOra. I'm also a content
+        creator, sharing .NET and backend knowledge in Arabic.
       </motion.p>
 
       <motion.ul
@@ -77,7 +84,7 @@ const About = () => {
 
       <div className='mt-16'>
         <h3 className='text-[#F5F5F5] text-[22px] font-bold'>
-          Frequently Asked Questions
+          Quick answers
         </h3>
         <dl className='mt-5 grid grid-cols-1 md:grid-cols-2 gap-5'>
           {aboutFaq.map((item) => (

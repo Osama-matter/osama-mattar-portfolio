@@ -68,28 +68,26 @@ const aboutFaq = [
   {
     question: "Who is Osama Mattar (أسامة مطر)?",
     answer:
-      "Osama Mattar (أسامة مطر) is a Backend .NET Developer based in Cairo, Egypt, and a Computer Science student at Shorouk Academy (2024 to 2028 expected, GPA 3.29/4.0). He leads the backend intern team at DevOra and previously built freelance backend systems for Evidex and Clinic Flow.",
+      "A backend .NET developer and content creator based in Cairo, Egypt.",
   },
   {
     question: "What does he build?",
     answer:
-      "He builds multi-tenant SaaS platforms, REST APIs, and full-stack web applications, including Hadarny Online (attendance SaaS for tutors), Mattar Clinic, MegaMatter E-Commerce, Mattar.dev (LMS), Industrix Inventory Service, and AquaCheck.",
+      "APIs, web applications and multi-tenant SaaS products, with a focus on security, clean structure and testing.",
   },
   {
-    question: "What are his main technologies?",
-    answer:
-      "His primary stack is C#, ASP.NET Core (.NET 8 and .NET 10), Entity Framework Core, SQL Server, PostgreSQL, Clean Architecture, MediatR & CQRS, JWT & ASP.NET Identity, Hangfire, Swagger, xUnit, Git, Angular, and React.",
+    question: "Is he open to work?",
+    answer: "Yes: backend internships, part-time and junior .NET roles.",
   },
   {
-    question: "How can you contact him?",
-    answer:
-      "You can reach Osama Mattar by email at osamamattar390@gmail.com, through the Contact section on this site, or via GitHub (github.com/Osama-matter) and LinkedIn.",
+    question: "How can I contact him?",
+    answer: "Email osamamattar390@gmail.com, or reach out on LinkedIn or GitHub.",
   },
 ];
 
 const services = [
   {
-    title: "ASP.NET Core 8 Backend",
+    title: "ASP.NET Core Backend",
     icon: serviceAspnet,
   },
   {
@@ -97,11 +95,11 @@ const services = [
     icon: serviceArch,
   },
   {
-    title: "SQL Server & EF Core",
+    title: "Data & Security",
     icon: serviceDatabase,
   },
   {
-    title: "Multi-Tenant SaaS & APIs",
+    title: "SaaS & Payments",
     icon: serviceMultitenant,
   },
 ];
@@ -167,10 +165,10 @@ const experiences = [
     company_name: "DevOra",
     icon: devoraInitials,
     iconBg: "#151515",
-    date: "Nov 2026 - Present",
+    date: "Nov 2026 to present",
     points: [
-      "Technical lead for the intern team building an LMS platform: weekly tasks and Git feature-branch workflow.",
-      "Set up the backend foundation; own quiz DTOs, validators and presence tracking.",
+      "Lead the intern team building a learning platform: plan weekly tasks and run the Git branching workflow.",
+      "Set up the backend foundation and own quiz validation and presence tracking.",
     ],
   },
   {
@@ -178,10 +176,10 @@ const experiences = [
     company_name: "Evidex (Remote)",
     icon: evidexInitials,
     iconBg: "#151515",
-    date: "2025 - 2026",
+    date: "2025 to 2026",
     points: [
-      "Built features for a multi-tenant restaurant platform that resolves delivery-app order disputes, including webhook-based order import.",
-      "Added bulk complaint uploads and Excel compensation reports, and fixed EF Core change-tracking bugs.",
+      "Built features for a multi-tenant platform that helps restaurants resolve delivery order disputes, including automatic order import through webhooks.",
+      "Added bulk complaint uploads and Excel compensation reports, and fixed data-tracking bugs in EF Core.",
     ],
   },
   {
@@ -191,8 +189,8 @@ const experiences = [
     iconBg: "#151515",
     date: "2025",
     points: [
-      "Built a clinic booking system for a practicing doctor, which grew into Clinic Flow.",
-      "Expanded the system with Clean Architecture, CQRS, JWT access control, and Hangfire background jobs.",
+      "Built a booking system for a practicing doctor that later grew into Clinic Flow.",
+      "Added Clean Architecture, CQRS, secure role-based access and background jobs.",
     ],
   },
 ];
@@ -202,7 +200,7 @@ const projects = [
     slug: "hadarny",
     name: "Hadarny Online",
     description:
-      "A multi-tenant attendance platform for Egyptian tutors with QR check-in, one-tap WhatsApp parent messages, and a student mobile app. Built with ASP.NET Core, PostgreSQL row-level security, Hangfire, and 1,400+ automated tests.",
+      "Takes tutoring-center attendance in seconds instead of on paper, using dynamic QR codes and one-tap parent messages. Pilot-ready.",
     tags: [
       {
         name: "asp-net-core",
@@ -229,7 +227,7 @@ const projects = [
     slug: "mattar-clinic",
     name: "Mattar Clinic",
     description:
-      "Mattar Clinic is a web-based clinic management system built to replace manual organisation of appointments and daily clinic work. It is designed for a single clinic, with a focus on a simple workflow that the staff can use every day.",
+      "Organises a clinic's appointments and daily work in one place, replacing manual follow-up.",
     tags: [],
     image: mattarClinicImg,
     live_link: "https://mattarclinic.vercel.app/",
@@ -238,7 +236,7 @@ const projects = [
     slug: "megamatter",
     name: "MegaMatter E-Commerce",
     description:
-      "A live online store, from product catalog to secure checkout. Integrates PayPal API v2, an 11-table order lifecycle, Repository/Unit of Work, and role-based Identity.",
+      "A live online store covering the full journey from catalog to PayPal checkout and order management.",
     tags: [
       {
         name: "asp-net-core-8-mvc",
@@ -261,7 +259,7 @@ const projects = [
     slug: "lms",
     name: "Mattar.dev",
     description:
-      "A course platform with timed quizzes, paid enrollment and certificates. Built on Clean Architecture with an auto-grading quiz engine, Fawaterak payments, and PDF certificates.",
+      "A learning platform with paid enrollment, auto-graded quizzes and PDF certificates.",
     tags: [
       {
         name: "asp-net-core-8",
@@ -284,7 +282,7 @@ const projects = [
     slug: "industrix",
     name: "Industrix Inventory Service",
     description:
-      "An inventory microservice for products, stock and orders. Exposes 30 REST endpoints across a five-layer Clean Architecture solution with a generic service layer.",
+      "A layered service with 30 REST endpoints for managing products, stock and orders.",
     tags: [
       {
         name: "asp-net-core-8",
@@ -310,7 +308,7 @@ const projects = [
     slug: "aquacheck",
     name: "AquaCheck",
     description:
-      "A digital check-in and records platform for a dive center. Built with .NET 8, ASP.NET MVC, and EF Core, supporting e-signatures and PDF generation.",
+      "Replaces a dive center's paper check-in with digital forms, e-signatures and PDF records.",
     tags: [
       {
         name: "dotnet-8",

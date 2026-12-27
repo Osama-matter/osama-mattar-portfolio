@@ -2,7 +2,7 @@ export const SITE_URL = "https://osamamattar-portfolio.vercel.app";
 
 export const DEFAULT_TITLE = "Osama Mattar (أسامة مطر) | Backend .NET Developer";
 export const DEFAULT_DESCRIPTION =
-  "Osama Mattar (أسامة مطر) — Backend .NET Developer building secure systems with ASP.NET Core, SQL Server, and PostgreSQL.";
+  "Osama Mattar (أسامة مطر) — Backend .NET developer and content creator building secure APIs, web applications, and multi-tenant SaaS products with ASP.NET Core, SQL Server, and PostgreSQL.";
 
 const setMetaByAttr = (attr, key, value) => {
   const el = document.querySelector(`meta[${attr}="${key}"]`);

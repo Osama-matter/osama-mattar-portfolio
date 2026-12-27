@@ -85,6 +85,9 @@ const Contact = () => {
       >
         <p className={styles.sectionSubText}>Get in touch</p>
         <h3 className={styles.sectionHeadText}>Contact.</h3>
+        <p className='mt-2 text-secondary text-[15px] leading-[24px]'>
+          Hiring a backend developer, or have a project in mind? Send me a message.
+        </p>
 
         <div className='mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-secondary'>
           <a href={`mailto:${contactInfo.email}`} className='hover:text-[#FF6A13]'>
@@ -138,7 +141,7 @@ const Contact = () => {
               name='message'
               value={form.message}
               onChange={handleChange}
-              placeholder='Tell me about your project or role...'
+              placeholder='Tell me about the role or project.'
               className='bg-[#0A0A0A] border border-[#2A2A2A] py-4 px-6 placeholder:text-secondary text-[#F5F5F5] rounded-lg outline-none focus:border-[#FF6A13] font-medium'
             />
           </label>

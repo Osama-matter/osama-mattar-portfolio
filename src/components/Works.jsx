@@ -191,10 +191,8 @@ const Works = () => {
           viewport={{ once: true, amount: 0.2 }}
           className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
         >
-          Featured backend and full-stack projects built with ASP.NET Core,
-          PostgreSQL, SQL Server, Clean Architecture, and CQRS — from an
-          attendance SaaS and clinic management system to an e-commerce store,
-          learning platform, inventory microservice, and dive center platform.
+          Real problems, working systems. Each project shows how I design,
+          secure and ship a backend.
         </motion.p>
       </div>
 
